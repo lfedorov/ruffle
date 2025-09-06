@@ -66,6 +66,7 @@ pub struct RuffleInstanceBuilder {
     pub(crate) url_rewrite_rules: Vec<(RegExp, String)>,
     pub(crate) scrolling_behavior: ScrollingBehavior,
     pub(crate) device_font_renderer: DeviceFontRenderer,
+    pub(crate) elky_enable_touch_mouse_move: bool,
 }
 
 impl Default for RuffleInstanceBuilder {
@@ -106,6 +107,7 @@ impl Default for RuffleInstanceBuilder {
             url_rewrite_rules: vec![],
             scrolling_behavior: ScrollingBehavior::Smart,
             device_font_renderer: DeviceFontRenderer::Embedded,
+            elky_enable_touch_mouse_move: false,
         }
     }
 }
@@ -356,6 +358,11 @@ impl RuffleInstanceBuilder {
             "canvas" => DeviceFontRenderer::Canvas,
             _ => return,
         };
+    }
+
+    #[wasm_bindgen(js_name = "setElkyEnableTouchMouseMove")]
+    pub fn set_elky_enable_touch_mouse_move(&mut self, value: bool) {
+        self.elky_enable_touch_mouse_move = value;
     }
 
     // TODO: This should be split into two methods that either load url or load data

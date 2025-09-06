@@ -144,6 +144,9 @@ export function configureBuilder(
     if (isExplicit(config.deviceFontRenderer)) {
         builder.setDeviceFontRenderer(config.deviceFontRenderer);
     }
+    if (isExplicit(config.elkyEnableTouchMouseMove)) {
+        builder.setElkyEnableTouchMouseMove(config.elkyEnableTouchMouseMove);
+    }
 }
 
 /**
